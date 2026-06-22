@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Developer Birthday Surprise 🎂</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: #fcaec3;
+            background-image: radial-gradient(#ffffff 15%, transparent 16%), radial-gradient(#ffffff 15%, transparent 16%);
+            background-size: 40px 40px;
+            background-position: 0 0, 20px 20px;
+            font-family: 'Consolas', 'Courier New', Courier, monospace;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+        }
+
+        .screen {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100vh;
+            position: absolute;
+            padding: 15px;
+            opacity: 0;
+            box-sizing: border-box;
+        }
+
+        .screen.active {
+            display: flex;
+            opacity: 1;
+            z-index: 10;
+        }
+
+        button {
+            padding: 14px 32px;
+            background: #252526;
+            color: #4fc1ff;
+            border: 2px solid #4fc1ff;
+            border-radius: 8px;
+            font-size: 16px;
+            font-family: inherit;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            margin-top: 25px;
+            position: relative;
+            z-index: 9999 !important;
+        }
+
+        /* --- STAGE 1: NAME INPUT --- */
+        .input-card {
+            background: #1e1e1e;
+            padding: 30px 20px;
+            border-radius: 12px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            text-align: center;
+            max-width: 340px;
+            width: 100%;
+            border-top: 30px solid #2d2d2d;
+            position: relative;
+        }
+
+        .input-card::before {
+            content: '● ● ●';
+            color: #ff5f56;
+            font-size: 12px;
+            letter-spacing: 2px;
+            position: absolute;
+            top: -22px;
+            left: 15px;
+        }
+
+        .input-card h2 {
+            color: #d4d4d4;
+            font-size: 18px;
+            margin-bottom: 20px;
+        }
+
+        .input-card input {
+            width: 100%;
+            padding: 12px;
+            background: #252526;
+            border: 1px solid #3c3c3c;
+            border-radius: 6px;
+            font-size: 16px;
+            color: #9cdcfe;
+            text-align: center;
+            outline: none;
+            font-family: inherit;
+        }
+
+        /* --- STAGE 2: 3-TIER CAKE DROP --- */
+        .cake-container {
+            position: relative;
+            width: 180px;
+            height: 150px;
+            margin-bottom: 20px;
+        }
+
+        .cake-tier {
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 6px;
+            opacity: 0;
+        }
+
+        .screen.active .cake-tier {
+            animation: tierDropIn 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+        }
+
+        .tier-bottom { width: 130px; height: 35px; background: #e67e22; bottom: 10px; border-top: 8px solid #f1c40f; animation-delay: 0.1s; }
+        .tier-middle { width: 95px; height: 32px; background: #e74c3c; bottom: 45px; border-top: 6px solid #ffffff; animation-delay: 0.3s; }
+        .tier-top { width: 65px; height: 28px; background: #9b59b6; bottom: 77px; border-top: 5px solid #f1c40f; animation-delay: 0.5s; }
+
+        .cake-candles-row {
+            position: absolute;
+            width: 50px;
+            height: 15px;
+            bottom: 105px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            justify-content: space-around;
+            opacity: 0;
+        }
+
+        .screen.active .cake-candles-row {
+            animation: tierDropIn 0.4s 0.7s cubic-bezier(0.175, 0.885, 0.32, 1.2) forwards;
+        }
+
+        .mini-candle {
+            width: 5px;
+            height: 16px;
+            background: #3498db;
+            position: relative;
+        }
+        .mini-candle:nth-child(2) { background: #2ecc71; }
+        .mini-candle:nth-child(3) { background: #e67e22; }
+
+        .mini-candle::before {
+            content: '';
+            position: absolute;
+            width: 6px;
+            height: 10px;
+            background: #ff9f43;
+            border-radius: 50%;
+            top: -10px;
+            left: 0;
+            animation: flameWobble 0.4s infinite alternate ease-in-out;
+        }
+
+        @keyframes tierDropIn {
+            0% { transform: translate(-50%, -100px); opacity: 0; }
+            100% { transform: translate(-50%, 0); opacity: 1; }
+        }
+
+        @keyframes flameWobble {
+            from { transform: scale(0.9); }
+            to { transform: scale(1.1); }
+        }
+
+        .ide-window {
+            background: #1e1e1e;
+            width: 100%;
+            max-width: 350px;
+            border-radius: 8px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.25);
+            border-top: 25px solid #2d2d2d;
+            position: relative;
+            padding: 15px;
+            text-align: left;
+            color: #d4d4d4;
+            font-size: 13px;
+            line-height: 1.5;
+        }
+
+        .ide-window::before {
+            content: 'Style.css';
+            color: #858585;
+            position: absolute;
+            top: -21px;
+            left: 15px;
+            font-size: 11px;
+        }
+
+        .code-class { color: #dcdcaa; }
+        .code-property { color: #9cdcfe; }
+        .code-string { color: #ce9178; }
+
+        /* --- STAGE 3: CARD FLIP --- */
+        .card-wrapper {
+            width: 300px;
+            height: 400px;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.5s ease;
+        }
+
+        .card-wrapper.flipped { transform: rotateY(-180deg); }
+
+        .card-side {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            backface-visibility: hidden;
+            border-radius: 12px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        .card-front { background: #ffffff; border: 4px solid #1e1e1e; color: #1e1e1e; }
+        .card-back { background: #252526; color: #d4d4d4; transform: rotateY(180deg); border: 4px dashed #4fc1ff; }
+
+        .heart-btn {
+            font-size: 60px;
+            cursor: pointer;
+            animation: pulse 1.2s infinite;
+            position: relative;
+            z-index: 9999;
+        }
+
+        @keyframes pulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        /* --- STAGE 4: CHERRY BLOSSOM TREE & WISHES --- */
+        .final-split-layout {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: flex-start;
+            width: 100%;
+            height: 100%;
+            gap: 15px;
+            overflow-y: auto;
+            padding-top: 10px;
+        }
+
+        .tree-container {
+            position: relative;
+            width: 100%;
+            height: 180px;
+            display: flex;
+            justify-content: center;
+            align-items: flex-end;
+            margin-bottom: 5px;
+        }
+
+        .tree-trunk {
+            width: 12px;
+            height: 0;
+            background: #5c3d2e;
+            border-radius: 6px;
+            position: relative;
+        }
+
+        .screen.active .tree-trunk { animation: growTrunk 0.8s ease forwards; }
+        @keyframes growTrunk { to { height: 90px; } }
+
+        .branch {
+            position: absolute;
+            background: #5c3d2e;
+            border-radius: 4px;
+            transform-origin: bottom center;
+            height: 0;
+            width: 8px;
+        }
+        .b-left { bottom: 40px; left: -1px; transform: rotate(-35deg); }
+        .b-right { bottom: 50px; right: -1px; transform: rotate(35deg); }
+
+        .screen.active .b-left { animation: growBranchLeft 0.5s 0.6s ease forwards; }
+        .screen.active .b-right { animation: growBranchRight 0.5s 0.7s ease forwards; }
+        @keyframes growBranchLeft { to { height: 45px; } }
+        @keyframes growBranchRight { to { height: 40px; } }
+
+        .blossom-canopy {
+            position: absolute;
+            bottom: 70px;
+            width: 160px;
+            height: 110px;
+            pointer-events: none;
+        }
+
+        .canopy-cluster {
+            position: absolute;
+            background: #ffb7c5;
+            border-radius: 50%;
+            opacity: 0;
+            transform: scale(0.2);
+        }
+
+        .screen.active .canopy-cluster { animation: bloomCanopy 0.6s 0.9s ease forwards; }
+        .cc-main { width: 80px; height: 70px; top: 10px; left: 40px; background: #ffb7c5; }
+        .cc-left { width: 65px; height: 60px; top: 30px; left: 10px; background: #ffa4b6; }
+        .cc-right { width: 65px; height: 60px; top: 25px; right: 10px; background: #ffccd5; }
+
+        @keyframes bloomCanopy { to { opacity: 1; transform: scale(1); } }
+
+        .falling-petals-overlay {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            pointer-events: none;
+        }
+
+        .petal {
+            position: absolute;
+            width: 8px;
+            height: 6px;
+            background: #ffb7c5;
+            border-radius: 50% 0 50% 50%;
+            top: -10px;
+            opacity: 0;
+            animation: petalFall 3s linear infinite;
+        }
+        .p1 { left: 20%; animation-delay: 0s; }
+        .p2 { left: 45%; animation-delay: 1s; background: #ffa4b6; }
+        .p3 { left: 75%; animation-delay: 1.8s; }
+
+        @keyframes petalFall {
+            0% { top: 0%; transform: translateX(0) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; }
+            90% { opacity: 1; }
+            100% { top: 100%; transform: translateX(30px) rotate(360deg); opacity: 0; }
+        }
+
+        .wishes-card {
+            background: #1e1e1e;
+            padding: 20px;
+            border-radius: 12px;
+            shadow: 0 10px 25px rgba(0,0,0,0.3);
+            color: #d4d4d4;
+            border-left: 5px solid #4fc1ff;
+            width: 100%;
+            max-width: 350px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            box-sizing: border-box;
+        }
+
+        .wishes-card h3 {
+            color: #4fc1ff;
+            font-size: 18px;
+            border-bottom: 1px solid #2d2d2d;
+            padding-bottom: 5px;
+        }
+
+        .glitch-wish-line {
+            font-size: 14px;
+            line-height: 1.5;
+            min-height: 38px;
+            display: block;
+            word-wrap: break-word;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="stage1" class="screen active" style="display: flex; opacity: 1;">
+        <div class="input-card">
+            <h2>Who is celebrating today?</h2>
+            <input type="text" id="userName" placeholder="Enter name..." autocomplete="off">
+            <button type="button" onclick="startCelebration()">Next ➔</button>
+        </div>
+    </div>
+
+    <div id="stage2" class="screen">
+        <div class="cake-container">
+            <div class="cake-layer cake-tier tier-bottom"></div>
+            <div class="cake-layer cake-tier tier-middle"></div>
+            <div class="cake-layer cake-tier tier-top"></div>
+            <div class="cake-candles-row">
+                <div class="mini-candle"></div>
+                <div class="mini-candle"></div>
+                <div class="mini-candle"></div>
+            </div>
+        </div>
+        
+        <div class="ide-window">
+            <span class="code-class">.Happy_Birthday</span> {<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-property">content</span>: <span class="code-string">"Happy Birthday <span id="dynamicName"></span>!"</span>;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-property">color</span>: <span class="code-string">#4fc1ff</span>;<br>
+            &nbsp;&nbsp;&nbsp;&nbsp;<span class="code-property">status</span>: <span class="code-string">'Success'</span><br>
+            }
+        </div>
+
+        <button type="button" id="openCardBtn" onclick="goToCard()">Next Step ➔</button>
+    </div>
+
+    <div id="stage3" class="screen">
+        <div class="card-wrapper" id="paperCard">
+            <div class="card-side card-front">
+                <h2 style="margin-bottom: 10px; font-size: 18px;">A Message Inside</h2>
+                <p style="color: #666; text-align: center; font-size: 13px; margin-bottom: 10px;">Tap below to open...</p>
+                <button type="button" onclick="flipPaper()">Flip Open ➔</button>
+            </div>
+            <div class="card-side card-back">
+                <h3 style="font-size: 16px;">Unlock Your Wishes</h3>
+                <div class="heart-btn" onclick="revealTreeAndWishes()">❤️</div>
+                <p style="font-size: 10px; color: #858585;">TAP HEART TO COMPILE</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="stage4" class="screen">
+        <div class="final-split-layout">
+            <div class="tree-container">
+                <div class="tree-trunk">
+                    <div class="branch b-left"></div>
+                    <div class="branch b-right"></div>
+                </div>
+                <div class="blossom-canopy">
+                    <div class="canopy-cluster cc-main"></div>
+                    <div class="canopy-cluster cc-left"></div>
+                    <div class="canopy-cluster cc-right"></div>
+                </div>
+                <div class="falling-petals-overlay">
+                    <div class="petal p1"></div>
+                    <div class="petal p2"></div>
+                    <div class="petal p3"></div>
+                </div>
+            </div>
+            <div class="wishes-card">
+                <h3 id="wishesHeader">To a Great Person! 🎉</h3>
+                <div class="glitch-wish-line" id="wishLine1"></div>
+                <div class="glitch-wish-line" id="wishLine2"></div>
+                <div class="glitch-wish-line" id="wishLine3"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let targetName = "";
+
+        function changeStage(currentId, nextId) {
+            const current = document.getElementById(currentId);
+            const next = document.getElementById(nextId);
+            
+            current.classList.remove('active');
+            current.style.display = 'none';
+            current.style.opacity = '0';
+            
+            next.style.display = 'flex';
+            setTimeout(() => {
+                next.classList.add('active');
+                next.style.opacity = '1';
+            }, 30);
+        }
+
+        function startCelebration() {
+            const nameInput = document.getElementById('userName').value.trim();
+            targetName = nameInput ? nameInput : "Coder";
+            document.getElementById('dynamicName').innerText = targetName;
+            changeStage('stage1', 'stage2');
+        }
+
+        function goToCard() {
+            changeStage('stage2', 'stage3');
+        }
+
+        function flipPaper() {
+            document.getElementById('paperCard').classList.add('flipped');
+        }
+
+        function revealTreeAndWishes() {
+            document.getElementById('wishesHeader').innerText = `To ${targetName}! 🎉`;
+            changeStage('stage3', 'stage4');
+            triggerGlitchSequencer();
+        }
+
+        const wishesData = [
+            "🚀 May your year ahead be filled with brilliant breakthroughs and incredible success.",
+            "🎂 Wishing you a spectacular day loaded with fun, laughter, and everything you enjoy.",
+            "✨ Keep crushing your goals and leveling up every single day."
+        ];
+
+        function secureGlitchType(elementId, fullText, callback) {
+            const element = document.getElementById(elementId);
+            let currentLength = 0;
+            
+            function render() {
+                if (currentLength <= fullText.length) {
+                    element.innerText = fullText.substring(0, currentLength);
+                    currentLength++;
+                    setTimeout(render, 15);
+                } else {
+                    element.innerText = fullText; 
+                    if (callback) callback();
+                }
+            }
+            render();
+        }
+
+        function triggerGlitchSequencer() {
+            secureGlitchType("wishLine1", wishesData[0], () => {
+                secureGlitchType("wishLine2", wishesData[1], () => {
+                    secureGlitchType("wishLine3", wishesData[2]);
+                });
+            });
+        }
+    </script>
+</body>
+</html>
